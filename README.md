@@ -10,12 +10,15 @@
     
     <style>
         :root {
-            --xmas-red: #b71c1c;
-            --xmas-red-light: #ef5350;
-            --xmas-green: #1b5e20;
+            --xmas-red: #e53935;
+            --xmas-red-dark: #8e0000;
+            --xmas-green: #2e7d32;
             --xmas-gold: #ffd54f;
-            --bg-cream: #fffdf9;
-            --text-dark: #2c2c2c;
+            --bg-black: #0a0a0c;
+            --card-dark: #141418;
+            --card-border: #26262e;
+            --text-light: #f5f5f7;
+            --text-muted: #a1a1aa;
             --white: #ffffff;
         }
 
@@ -27,14 +30,14 @@
         }
 
         body {
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
+            background-color: var(--bg-black);
+            color: var(--text-light);
             font-family: 'Quicksand', sans-serif;
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Hiệu ứng Tuyết Rơi */
+        /* Hiệu ứng Tuyết Rơi sáng rực trên nền đen */
         #snow-container {
             position: fixed;
             top: 0;
@@ -48,8 +51,8 @@
         .snowflake {
             position: absolute;
             top: -10px;
-            color: #fff;
-            text-shadow: 0 0 5px rgba(183, 28, 28, 0.4);
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 213, 79, 0.5);
             user-select: none;
             animation: fall linear infinite;
         }
@@ -66,34 +69,34 @@
             top: 0;
             left: 0;
             width: 100%;
-            background: linear-gradient(90deg, var(--xmas-red), #880e4f, var(--xmas-red));
+            background: linear-gradient(90deg, #4a0007, #880e4f, #4a0007);
             color: var(--white);
             text-align: center;
             padding: 6px 0;
             font-size: 0.85rem;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255, 213, 79, 0.25);
         }
 
         .love-badge {
             display: inline-block;
             background-color: var(--xmas-gold);
-            color: var(--xmas-red);
-            padding: 1px 8px;
+            color: #1a0000;
+            padding: 1px 10px;
             border-radius: 12px;
             font-weight: 700;
             margin-left: 8px;
         }
 
-        /* Header / Navbar */
+        /* Header / Navbar tối mờ */
         header {
-            margin-top: 32px;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
+            margin-top: 33px;
+            background-color: rgba(14, 14, 18, 0.88);
+            backdrop-filter: blur(12px);
             position: sticky;
-            top: 32px;
+            top: 33px;
             z-index: 900;
-            box-shadow: 0 4px 15px rgba(183, 28, 28, 0.08);
+            border-bottom: 1px solid var(--card-border);
         }
 
         .navbar {
@@ -107,12 +110,13 @@
 
         .logo {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            color: var(--xmas-red);
+            font-size: 1.9rem;
+            color: var(--xmas-gold);
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 8px;
+            text-shadow: 0 0 10px rgba(255, 213, 79, 0.3);
         }
 
         .nav-links {
@@ -123,17 +127,17 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-dark);
+            color: var(--text-light);
             font-weight: 600;
             transition: color 0.3s;
         }
 
         .nav-links a:hover {
-            color: var(--xmas-red);
+            color: var(--xmas-gold);
         }
 
         .btn-cta {
-            background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-light));
+            background: linear-gradient(135deg, #c62828, #8e0000);
             color: var(--white);
             padding: 0.6rem 1.5rem;
             border-radius: 30px;
@@ -141,21 +145,22 @@
             font-weight: 700;
             display: inline-block;
             transition: all 0.3s ease;
-            border: none;
+            border: 1px solid rgba(255, 213, 79, 0.4);
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(183, 28, 28, 0.3);
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.35);
         }
 
         .btn-cta:hover {
             transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 6px 20px rgba(183, 28, 28, 0.45);
+            box-shadow: 0 6px 25px rgba(255, 213, 79, 0.45);
+            border-color: var(--xmas-gold);
         }
 
-        /* Hero Section */
+        /* Hero Section đen sâu thẳm kết hợp ánh đỏ nhung */
         .hero {
-            background: radial-gradient(circle at top, #b71c1c 0%, #4a0007 100%);
+            background: radial-gradient(circle at top, #52040a 0%, #1a0205 55%, var(--bg-black) 100%);
             color: var(--white);
-            padding: 5rem 2rem 6rem;
+            padding: 5rem 2rem 6.5rem;
             text-align: center;
             position: relative;
         }
@@ -167,57 +172,56 @@
 
         .hero h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 3.8rem;
+            font-size: 4rem;
             color: var(--xmas-gold);
             margin-bottom: 1rem;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
             animation: pulseGlow 2.5s infinite alternate;
         }
 
         @keyframes pulseGlow {
-            from { text-shadow: 0 0 10px rgba(255, 213, 79, 0.4); }
-            to { text-shadow: 0 0 25px rgba(255, 213, 79, 0.9), 0 0 35px #ff6f00; }
+            from { text-shadow: 0 0 12px rgba(255, 213, 79, 0.4); }
+            to { text-shadow: 0 0 28px rgba(255, 213, 79, 0.95), 0 0 40px #ff6f00; }
         }
 
         .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            color: #ffebee;
+            font-size: 1.15rem;
+            margin-bottom: 2.2rem;
+            color: #e4e4e7;
         }
 
         .hero-frame {
             position: relative;
             display: inline-block;
-            padding: 10px;
-            background: linear-gradient(45deg, var(--xmas-gold), #fff, var(--xmas-gold));
+            padding: 6px;
+            background: linear-gradient(45deg, var(--xmas-gold), #b71c1c, var(--xmas-gold));
             border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-            margin-bottom: 2rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 213, 79, 0.25);
+            margin-bottom: 2.2rem;
         }
 
         .hero-frame img {
             width: 100%;
             max-width: 550px;
-            border-radius: 14px;
+            border-radius: 15px;
             display: block;
         }
 
-        /* Bộ đếm ngày yêu & Đếm ngược Giáng Sinh */
+        /* Bộ đếm ngày yêu nền đen tuyền */
         .counter-section {
             max-width: 950px;
             margin: -3.5rem auto 3rem;
-            background: var(--white);
+            background: var(--card-dark);
             padding: 2.5rem;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(183, 28, 28, 0.12);
-            border: 2px solid #ffebee;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+            border: 1px solid #33181a;
             position: relative;
             z-index: 10;
             text-align: center;
         }
 
         .counter-title {
-            color: var(--xmas-red);
+            color: var(--xmas-gold);
             font-size: 1.6rem;
             margin-bottom: 1.5rem;
         }
@@ -230,22 +234,24 @@
         }
 
         .timer-box {
-            background: linear-gradient(135deg, #fff5f5, #ffebee);
+            background: linear-gradient(145deg, #1d1416, #120d0e);
             padding: 1.2rem;
             border-radius: 15px;
-            border: 1px solid #ffcdd2;
+            border: 1px solid #3d1c20;
+            box-shadow: inset 0 0 15px rgba(229, 57, 53, 0.1);
         }
 
         .timer-num {
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             font-weight: 700;
             color: var(--xmas-red);
+            text-shadow: 0 0 12px rgba(229, 57, 53, 0.5);
             display: block;
         }
 
         .timer-label {
             font-size: 0.9rem;
-            color: #666;
+            color: var(--text-muted);
             font-weight: 600;
         }
 
@@ -259,9 +265,10 @@
         .section-title {
             text-align: center;
             font-family: 'Dancing Script', cursive;
-            font-size: 2.8rem;
-            color: var(--xmas-red);
+            font-size: 2.9rem;
+            color: var(--xmas-gold);
             margin-bottom: 2.5rem;
+            text-shadow: 0 0 15px rgba(255, 213, 79, 0.25);
         }
 
         /* Hồ sơ Hai Đứa Mình */
@@ -272,14 +279,15 @@
         }
 
         .profile-card {
-            background: var(--white);
+            background: var(--card-dark);
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-            transition: transform 0.3s ease;
-            border-top: 5px solid var(--xmas-red);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            border: 1px solid var(--card-border);
+            border-top: 4px solid var(--xmas-red);
             text-align: center;
-            padding: 2rem;
+            padding: 2.2rem;
         }
 
         .profile-card.her {
@@ -288,6 +296,7 @@
 
         .profile-card:hover {
             transform: translateY(-8px);
+            border-color: rgba(255, 213, 79, 0.4);
         }
 
         .avatar-circle {
@@ -295,15 +304,16 @@
             height: 130px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid var(--xmas-gold);
+            border: 3px solid var(--xmas-gold);
             margin-bottom: 1rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            box-shadow: 0 0 20px rgba(255, 213, 79, 0.3);
         }
 
         .role-badge {
             display: inline-block;
-            background: #ffebee;
-            color: var(--xmas-red);
+            background: rgba(229, 57, 53, 0.15);
+            color: #ff8a80;
+            border: 1px solid rgba(229, 57, 53, 0.3);
             padding: 4px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
@@ -312,53 +322,78 @@
         }
 
         .her .role-badge {
-            background: #e8f5e9;
-            color: var(--xmas-green);
+            background: rgba(46, 125, 50, 0.2);
+            color: #81c784;
+            border-color: rgba(46, 125, 50, 0.4);
+        }
+
+        .profile-card h3 {
+            color: var(--white);
+            font-size: 1.4rem;
+        }
+
+        .profile-card p {
+            margin-top: 0.8rem;
+            color: var(--text-muted);
         }
 
         /* Album Kỷ Niệm */
         .memory-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
         }
 
         .memory-card {
-            background: var(--white);
-            border-radius: 15px;
+            background: var(--card-dark);
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
-            transition: transform 0.3s;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .memory-card:hover {
             transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(255, 213, 79, 0.15);
         }
 
         .memory-card img {
             width: 100%;
             height: 200px;
             object-fit: cover;
+            filter: brightness(0.92);
         }
 
         .memory-info {
-            padding: 1.2rem;
+            padding: 1.3rem;
         }
 
         .memory-date {
             font-size: 0.8rem;
-            color: var(--xmas-red);
+            color: var(--xmas-gold);
             font-weight: 700;
+        }
+
+        .memory-info h4 {
+            color: var(--white);
+            margin: 0.3rem 0 0.5rem;
+        }
+
+        .memory-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
         }
 
         /* Hộp Quà Bí Mật / Thiệp Giáng Sinh */
         .gift-box-section {
-            background: linear-gradient(135deg, var(--xmas-green), #0d3b12);
+            background: radial-gradient(circle at center, #0e2e12 0%, #071709 100%);
             color: var(--white);
             border-radius: 25px;
             padding: 3.5rem 2.5rem;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(27, 94, 32, 0.25);
+            border: 1px solid #1b4d20;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
         }
 
         .gift-icon {
@@ -367,6 +402,7 @@
             display: inline-block;
             animation: bounce 1.8s infinite;
             transition: transform 0.3s;
+            filter: drop-shadow(0 0 15px rgba(255, 213, 79, 0.5));
         }
 
         .gift-icon:hover {
@@ -380,13 +416,14 @@
 
         .letter-reveal {
             display: none;
-            background: var(--bg-cream);
-            color: var(--text-dark);
+            background: #121216;
+            color: var(--text-light);
             max-width: 650px;
             margin: 2rem auto 0;
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px dashed var(--xmas-red);
+            padding: 2.2rem;
+            border-radius: 16px;
+            border: 1px dashed var(--xmas-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
             text-align: left;
             animation: fadeIn 0.6s ease;
         }
@@ -396,24 +433,25 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Footer */
+        /* Footer đen sâu */
         footer {
-            background-color: #2b0909;
-            color: #ffcdd2;
+            background-color: #050507;
+            color: var(--text-muted);
             text-align: center;
             padding: 2.5rem 1rem;
             margin-top: 4rem;
+            border-top: 1px solid var(--card-border);
         }
 
         footer h3 {
             font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
+            font-size: 2.1rem;
             color: var(--xmas-gold);
             margin-bottom: 0.5rem;
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.6rem; }
+            .hero h1 { font-size: 2.8rem; }
             .timer-grid { grid-template-columns: repeat(2, 1fr); }
             .nav-links { display: none; }
         }
@@ -451,7 +489,6 @@
             <p>Từ ngày 11/08/2025 định mệnh ấy, mỗi ngày trôi qua đều trở thành một món quà tuyệt vời. Giáng Sinh này, điều ước lớn nhất của anh vẫn là được nắm tay em đi qua thật nhiều mùa đông nữa.</p>
             
             <div class="hero-frame">
-                <!-- Bạn thay link ảnh chung của hai bạn vào thuộc tính src bên dưới -->
                 <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80" alt="Giáng sinh ấm áp của đôi ta">
             </div>
             <br>
@@ -480,7 +517,7 @@
                 <span class="timer-label">Giây</span>
             </div>
         </div>
-        <p style="color: #666; font-style: italic;">"Không quan trọng ngoài trời lạnh bao nhiêu độ, chỉ cần có em bên cạnh là đủ ấm."</p>
+        <p style="color: #a1a1aa; font-style: italic;">"Không quan trọng ngoài trời lạnh bao nhiêu độ, chỉ cần có em bên cạnh là đủ ấm."</p>
     </section>
 
     <!-- Hai Nhân Vật Chính -->
@@ -489,22 +526,20 @@
         <div class="couple-grid">
             <!-- Bạn Nam -->
             <div class="profile-card">
-                <!-- Thay ảnh đại diện của bạn vào đây -->
                 <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=400&q=80" alt="Bạn Trai" class="avatar-circle">
                 <br>
                 <span class="role-badge">🎅 Ông Già Noel Của Em</span>
                 <h3>Quang Nhật</h3>
-                <p style="margin-top: 0.8rem; color: #555;">Chàng trai Kinh Tế thích gõ code, mê bóng đá, luôn cố gắng từng ngày để xây dựng tương lai vững chắc và là điểm tựa bình yên nhất cho em.</p>
+                <p>Chàng trai Kinh Tế thích gõ code, mê bóng đá, luôn cố gắng từng ngày để xây dựng tương lai vững chắc và là điểm tựa bình yên nhất cho em.</p>
             </div>
 
             <!-- Bạn Nữ -->
             <div class="profile-card her">
-                <!-- Thay ảnh đại diện của người ấy vào đây -->
                 <img src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=400&q=80" alt="Bạn Gái" class="avatar-circle">
                 <br>
                 <span class="role-badge">🎄 Công Chúa Tuyết</span>
                 <h3>Thùy</h3>
-                <p style="margin-top: 0.8rem; color: #555;">Cô gái mang nụ cười tỏa nắng làm tan chảy cả mùa đông xứ Huế. Là động lực, là niềm vui và là món quà quý giá nhất của anh.</p>
+                <p>Cô gái mang nụ cười tỏa nắng làm tan chảy cả mùa đông xứ Huế. Là động lực, là niềm vui và là món quà quý giá nhất của anh.</p>
             </div>
         </div>
     </section>
@@ -518,7 +553,7 @@
                 <div class="memory-info">
                     <span class="memory-date">11 / 08 / 2025</span>
                     <h4>Ngày Bắt Đầu Hành Trình</h4>
-                    <p style="font-size: 0.9rem; color: #666;">Khoảnh khắc hai thế giới chính thức giao nhau và viết nên câu chuyện chung.</p>
+                    <p>Khoảnh khắc hai thế giới chính thức giao nhau và viết nên câu chuyện chung.</p>
                 </div>
             </div>
 
@@ -527,7 +562,7 @@
                 <div class="memory-info">
                     <span class="memory-date">Những Buổi Tối Cùng Nhau</span>
                     <h4>Gia Sư Toán Riêng Của Em</h4>
-                    <p style="font-size: 0.9rem; color: #666;">Những giờ cùng nhau vẽ đồ thị hàm số, kiên nhẫn từng bước một vì mục tiêu chung.</p>
+                    <p>Những giờ cùng nhau vẽ đồ thị hàm số, kiên nhẫn từng bước một vì mục tiêu chung.</p>
                 </div>
             </div>
 
@@ -536,7 +571,7 @@
                 <div class="memory-info">
                     <span class="memory-date">25 / 12 / 2026</span>
                     <h4>Mùa Giáng Sinh Lung Linh</h4>
-                    <p style="font-size: 0.9rem; color: #666;">Dưới ánh đèn lấp lánh, mong chúng ta sẽ mãi giữ trọn vẹn sự ấm áp như phút ban đầu.</p>
+                    <p>Dưới ánh đèn lấp lánh, mong chúng ta sẽ mãi giữ trọn vẹn sự ấm áp như phút ban đầu.</p>
                 </div>
             </div>
         </div>
@@ -545,19 +580,19 @@
     <!-- Hộp quà bí mật -->
     <section class="container" id="gift">
         <div class="gift-box-section">
-            <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--xmas-gold); margin-bottom: 1rem;">
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.9rem; color: var(--xmas-gold); margin-bottom: 1rem;">
                 Món Quà Bí Mật Dành Cho Em
             </h2>
-            <p style="margin-bottom: 1.5rem;">Chạm vào hộp quà bên dưới để mở bức thư Giáng Sinh nhé!</p>
+            <p style="margin-bottom: 1.5rem; color: #d4d4d8;">Chạm vào hộp quà bên dưới để mở bức thư Giáng Sinh nhé!</p>
             
             <div class="gift-icon" onclick="openGift()" title="Nhấn để mở quà">🎁</div>
 
             <div class="letter-reveal" id="love-letter">
-                <h3 style="color: var(--xmas-red); margin-bottom: 0.8rem;">Gửi người thương của anh,</h3>
-                <p style="margin-bottom: 0.8rem;">
+                <h3 style="color: var(--xmas-gold); margin-bottom: 0.8rem;">Gửi người thương của anh,</h3>
+                <p style="margin-bottom: 0.8rem; color: #e4e4e7;">
                     Cảm ơn em đã đến bên anh từ ngày 11/08/2025 và làm cho cuộc sống của anh trở nên rực rỡ hơn bao giờ hết. Dù đôi lúc bận rộn với bài vở, những dòng code hay những lo toan thường ngày, chỉ cần nghĩ đến em là mọi mệt mỏi đều tan biến.
                 </p>
-                <p style="margin-bottom: 0.8rem;">
+                <p style="margin-bottom: 0.8rem; color: #e4e4e7;">
                     Chúc em một mùa Giáng Sinh thật bình an, luôn xinh đẹp, rạng rỡ và hạnh phúc. Anh hứa sẽ luôn ở đây, đồng hành và che chở cho em trên mọi chặng đường phía trước!
                 </p>
                 <p style="text-align: right; font-weight: 700; color: var(--xmas-red);">
@@ -571,7 +606,7 @@
     <footer>
         <h3>Giáng Sinh Của Đôi Ta</h3>
         <p>Được viết bằng tất cả tình cảm và những dòng code chân thành nhất 🎄✨</p>
-        <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.7;">© 2025 - 2026 | Forever & Always</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.6;">© 2025 - 2026 | Forever & Always</p>
     </footer>
 
     <script>
@@ -586,7 +621,7 @@
                 snow.innerText = snowChars[Math.floor(Math.random() * snowChars.length)];
                 snow.style.left = Math.random() * 100 + 'vw';
                 snow.style.fontSize = (Math.random() * 14 + 10) + 'px';
-                snow.style.opacity = Math.random() * 0.7 + 0.3;
+                snow.style.opacity = Math.random() * 0.8 + 0.2;
                 
                 const duration = Math.random() * 5 + 5;
                 snow.style.animationDuration = duration + 's';
